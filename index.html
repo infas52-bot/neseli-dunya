@@ -3,160 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neşeli Dünya — Öğren ve Oyna</title>
+<title>Neşeli Dünya — Öğren, Oyna, Sakinleş</title>
 <meta name="description" content="Otizmli ve zihinsel engelli çocuklar için sakin, basit ve eğlenceli oyun sitesi.">
-<style>
-  :root {
-    --bg: #f2f7f5;
-    --card: #ffffff;
-    --text: #2b3a38;
-    --soft: #6b7d7a;
-    --teal: #4d9e94;
-    --teal-dark: #37756e;
-    --yellow: #f4d35e;
-    --coral: #ee9677;
-    --blue: #7fb4d9;
-    --radius: 24px;
-    --font: 18px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: var(--font);
-    line-height: 1.6;
-  }
-  /* Sakin mod: daha yumuşak renkler */
-  body.sakin { --bg: #eef0ee; --teal: #7ca79f; --coral: #d9a892; --yellow: #ded29a; }
-
-  header {
-    background: var(--card);
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,.06);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .logo { font-size: 1.4em; font-weight: bold; color: var(--teal-dark); }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
-  .menu-btn {
-    border: 2px solid var(--teal);
-    background: var(--card);
-    color: var(--teal-dark);
-    font-size: 1em;
-    padding: 10px 18px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-weight: bold;
-  }
-  .menu-btn:hover, .menu-btn:focus-visible { background: var(--teal); color: #fff; outline: 3px solid var(--yellow); }
-  .ayar { margin-left: auto; display: flex; gap: 8px; }
-
-  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 80px; }
-  section { display: none; }
-  section.aktif { display: block; animation: fade .4s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
-
-  h1 { font-size: 2em; color: var(--teal-dark); margin: 20px 0 8px; }
-  h2 { font-size: 1.4em; color: var(--teal-dark); margin-bottom: 12px; }
-  .alt { color: var(--soft); margin-bottom: 24px; }
-
-  .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .kart {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 24px 18px;
-    text-align: center;
-    border: 3px solid transparent;
-    cursor: pointer;
-    font-size: 1.1em;
-    font-weight: bold;
-    color: var(--text);
-    transition: transform .2s;
-  }
-  .kart:hover, .kart:focus-visible { transform: scale(1.04); border-color: var(--teal); outline: none; }
-  .kart .emoji { font-size: 3em; display: block; margin-bottom: 10px; }
-  .kart.sari { background: var(--yellow); }
-  .kart.mercan { background: var(--coral); }
-  .kart.mavi { background: var(--blue); }
-  .kart.nane { background: #a8d5c4; }
-
-  /* Nefes egzersizi */
-  .nefes-kutu { text-align: center; padding: 30px 10px; }
-  .balon {
-    width: 140px; height: 140px; margin: 30px auto;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #bfe6de, var(--teal));
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: bold; font-size: 1.1em;
-    transition: transform 4s ease-in-out;
-  }
-  .balon.buyuk { transform: scale(1.6); }
-  .nefes-durum { font-size: 1.3em; font-weight: bold; min-height: 2em; }
-
-  /* Duygular */
-  .duygu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
-  .duygu {
-    background: var(--card); border-radius: var(--radius);
-    padding: 18px 8px; text-align: center; cursor: pointer;
-    border: 3px solid transparent; font-size: 1em; font-weight: bold; color: var(--text);
-  }
-  .duygu span { font-size: 2.6em; display: block; }
-  .duygu.secildi { border-color: var(--teal); background: #dff0ec; }
-  .mesaj {
-    margin-top: 18px; padding: 16px 20px; border-radius: var(--radius);
-    background: var(--card); display: none; font-size: 1.1em;
-  }
-  .mesaj.goster { display: block; }
-
-  /* Eşleştirme oyunu */
-  .oyun-alani { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; margin: 0 auto; }
-  .es {
-    background: var(--card); border: 3px solid var(--blue);
-    border-radius: var(--radius); padding: 20px 8px; font-size: 1em; font-weight: bold;
-    cursor: pointer; color: var(--text); min-height: 90px;
-  }
-  .es .gorsel { font-size: 2.4em; display: block; }
-  .es.tamam { border-color: var(--teal); background: #dff0ec; pointer-events: none; }
-  .es.yanlis { border-color: var(--coral); animation: salla .3s; }
-  @keyframes salla { 25% { transform: translateX(-6px);} 75% { transform: translateX(6px);} }
-  .tebrik { text-align: center; font-size: 1.5em; font-weight: bold; color: var(--teal-dark); margin: 20px 0; min-height: 1.5em; }
-
-  /* Rutin */
-  .rutin { max-width: 600px; margin: 0 auto; }
-  .adim {
-    background: var(--card); border-radius: var(--radius);
-    display: flex; align-items: center; gap: 16px;
-    padding: 16px 20px; margin-bottom: 12px; cursor: pointer;
-    border: 3px solid transparent; font-size: 1.15em; width: 100%; text-align: left; color: var(--text);
-  }
-  .adim .no {
-    background: var(--yellow); border-radius: 50%; width: 44px; height: 44px;
-    display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2em; flex-shrink: 0;
-  }
-  .adim.biten { border-color: var(--teal); background: #dff0ec; }
-  .adim.biten .no { background: var(--teal); color: #fff; }
-  .adim.biten .yazi { text-decoration: line-through; color: var(--soft); }
-
-  footer { text-align: center; color: var(--soft); padding: 30px 10px; font-size: .95em; }
-
-  button.buyuk-geri {
-    display: block; margin: 30px auto 0; padding: 12px 28px;
-    border-radius: 999px; border: none; background: var(--teal-dark);
-    color: #fff; font-size: 1.1em; font-weight: bold; cursor: pointer;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
-  .buyuk-yazi { --font: 21px; }
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -164,52 +14,156 @@
   <div class="logo">🌈 Neşeli Dünya</div>
   <nav aria-label="Ana menü">
     <button class="menu-btn" data-git="anasayfa">🏠 Ana Sayfa</button>
-    <button class="menu-btn" data-git="oyun">🎮 Oyunlar</button>
+    <button class="menu-btn" data-git="aac">🗣️ Söylemek İstiyorum</button>
+    <button class="menu-btn" data-git="oyunlar">🎮 Oyunlar</button>
     <button class="menu-btn" data-git="sakin">🎈 Sakin Ol</button>
     <button class="menu-btn" data-git="duygu">😊 Duygularım</button>
     <button class="menu-btn" data-git="rutin">📅 Günüm</button>
   </nav>
   <div class="ayar">
-    <button class="menu-btn" id="btnSakin" title="Renkleri yumuşat">🌙 Sakin Mod</button>
-    <button class="menu-btn" id="btnBuyuk" title="Yazıları büyüt">🔍 A+</button>
+    <span class="yildiz-rozet" id="yildizRozet" title="Yıldızların">⭐ 0</span>
+    <button class="menu-btn ikon" id="btnSes" title="Sesi aç/kapat" aria-pressed="true">🔊</button>
+    <button class="menu-btn ikon" id="btnSakin" title="Renkleri yumuşat">🌙</button>
+    <button class="menu-btn ikon" id="btnBuyuk" title="Yazıları büyüt">🔍</button>
   </div>
 </header>
 
 <main>
 
+  <!-- ================= ANA SAYFA ================= -->
   <section id="anasayfa" class="aktif">
-    <h1>Hoş Geldin! 👋</h1>
-    <p class="alt">Burada oyun oynayabilir, sakinleşebilir ve duygularını anlatabilirsin.</p>
+    <div class="hero">
+      <div class="hero-mascot" aria-hidden="true">🦄</div>
+      <h1 id="selam">Merhaba! 👋</h1>
+      <p class="hero-alt">Burada oyun oynar, sakinleşir ve ne hissettiğini söyleyebilirsin.</p>
+      <div class="isim-satiri">
+        <label for="isimGiris" class="isim-etiket">Adın ne?</label>
+        <input id="isimGiris" type="text" maxlength="20" placeholder="Adını yaz" autocomplete="off">
+        <button class="btn sari" id="isimKaydet">Tamam ✅</button>
+      </div>
+    </div>
     <div class="kartlar">
-      <button class="kart sari" data-git="oyun"><span class="emoji">🎮</span>Oyun Oyna</button>
-      <button class="kart mavi" data-git="sakin"><span class="emoji">🎈</span>Sakin Ol</button>
-      <button class="kart mercan" data-git="duygu"><span class="emoji">😊</span>Duygularım</button>
-      <button class="kart nane" data-git="rutin"><span class="emoji">📅</span>Günüm</button>
+      <button class="kart sari" data-git="aac"><span class="emoji">🗣️</span>Söylemek İstiyorum</button>
+      <button class="kart mavi" data-git="oyunlar"><span class="emoji">🎮</span>Oyun Oyna</button>
+      <button class="kart mercan" data-git="sakin"><span class="emoji">🎈</span>Sakin Ol</button>
+      <button class="kart nane" data-git="duygu"><span class="emoji">😊</span>Duygularım</button>
+      <button class="kart lavanta" data-git="rutin"><span class="emoji">📅</span>Günüm</button>
+      <button class="kart gun" id="kartOvgu"><span class="emoji">🌟</span>Sen Harikasın!</button>
     </div>
   </section>
 
-  <section id="oyun">
-    <h1>Eşleştirme Oyunu 🎮</h1>
-    <p class="alt">Üstteki resim, hangi kelime ile aynı? Doğru olanı seç!</p>
-    <h2 style="text-align:center" id="esSoru"></h2>
-    <div class="oyun-alani" id="esAlan"></div>
-    <p class="tebrik" id="esTebrik" role="status"></p>
-    <button class="buyuk-geri" id="esYeni">🔄 Yeni Oyun</button>
+  <!-- ================= AAC İLETİŞİM PANOSU ================= -->
+  <section id="aac">
+    <h1>Söylemek İstiyorum 🗣️</h1>
+    <p class="alt">Bir resme dokun, sesli olarak söylesin.</p>
+    <div class="aac-ekran" id="aacEkran" aria-live="polite">
+      <span id="aacYazi">👆 Bir resme dokun</span>
+      <div class="aac-ekran-btn">
+        <button class="btn mavi" id="aacTekrar">🔁 Tekrar Söyle</button>
+        <button class="btn mercan" id="aacIptal">❌ Temizle</button>
+      </div>
+    </div>
+    <div class="aac-grid" id="aacGrid"></div>
   </section>
 
+  <!-- ================= OYUNLAR ================= -->
+  <section id="oyunlar">
+    <div id="oyunHub">
+      <h1>Oyunlar 🎮</h1>
+      <p class="alt">Hangi oyunu oynamak istersin? Her doğru cevap sana ⭐ yıldız kazandırır!</p>
+      <div class="kartlar">
+        <button class="kart mavi" data-oyun="es"><span class="emoji">🐶</span>Eşleştirme</button>
+        <button class="kart lavanta" data-oyun="hafiza"><span class="emoji">🃏</span>Hafıza Kartları</button>
+        <button class="kart sari" data-oyun="renk"><span class="emoji">🎨</span>Renkleri Bul</button>
+        <button class="kart nane" data-oyun="sayi"><span class="emoji">🔢</span>Sayıları Say</button>
+      </div>
+      <p class="tebrik" id="hubYildiz"></p>
+    </div>
+
+    <div class="oyun-panel" id="oyun-es" hidden>
+      <h1>Eşleştirme Oyunu 🐶</h1>
+      <p class="alt">Üstteki resim hangi kelime? Doğru olanı seç!</p>
+      <h2 class="es-soru" id="esSoru"></h2>
+      <div class="oyun-alani" id="esAlan"></div>
+      <p class="tebrik" id="esTebrik" role="status"></p>
+      <div class="oyun-btnler">
+        <button class="btn mavi" id="esYeni">🔄 Yeni Oyun</button>
+        <button class="btn gri" data-oyun-hub>🏠 Oyunlara Dön</button>
+      </div>
+    </div>
+
+    <div class="oyun-panel" id="oyun-hafiza" hidden>
+      <h1>Hafıza Kartları 🃏</h1>
+      <p class="alt">Aynı iki kartı bul! Resme dokun, kart döner.</p>
+      <div class="hafiza-grid" id="hafizaGrid"></div>
+      <p class="tebrik" id="hafizaTebrik" role="status"></p>
+      <div class="oyun-btnler">
+        <button class="btn mavi" id="hafizaYeni">🔄 Yeni Oyun</button>
+        <button class="btn gri" data-oyun-hub>🏠 Oyunlara Dön</button>
+      </div>
+    </div>
+
+    <div class="oyun-panel" id="oyun-renk" hidden>
+      <h1>Renkleri Bul 🎨</h1>
+      <p class="alt">Söylenen rengi bul ve seç!</p>
+      <h2 class="es-soru" id="renkSoru"></h2>
+      <div class="oyun-alani" id="renkAlan"></div>
+      <p class="tebrik" id="renkTebrik" role="status"></p>
+      <div class="oyun-btnler">
+        <button class="btn mavi" id="renkYeni">🔄 Yeni Oyun</button>
+        <button class="btn gri" data-oyun-hub>🏠 Oyunlara Dön</button>
+      </div>
+    </div>
+
+    <div class="oyun-panel" id="oyun-sayi" hidden>
+      <h1>Sayıları Say 🔢</h1>
+      <p class="alt">Kaç tane var? Say ve doğru sayıyı seç!</p>
+      <div class="sayi-gorsel" id="sayiGorsel"></div>
+      <div class="oyun-alani" id="sayiAlan"></div>
+      <p class="tebrik" id="sayiTebrik" role="status"></p>
+      <div class="oyun-btnler">
+        <button class="btn mavi" id="sayiYeni">🔄 Yeni Oyun</button>
+        <button class="btn gri" data-oyun-hub>🏠 Oyunlara Dön</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAKİN OL ================= -->
   <section id="sakin">
     <h1>Sakin Ol 🎈</h1>
-    <p class="alt">Balonla birlikte nefes al ve ver. Balon büyüyünce nefes al, küçülünce ver.</p>
+    <p class="alt">Balon büyüyünce nefes al, küçülünce nefes ver.</p>
     <div class="nefes-kutu">
-      <div class="balon" id="balon" role="img" aria-label="Nefes balonu">Balon</div>
+      <div class="balon" id="balon" role="img" aria-label="Nefes balonu">🎈</div>
       <p class="nefes-durum" id="nefesDurum" role="status">Hazır mısın? Başla'ya bas!</p>
-      <button class="buyuk-geri" id="btnNefes" style="margin-top:20px">▶️ Başla</button>
+      <button class="btn mavi buyuk" id="btnNefes">▶️ Başla</button>
+    </div>
+
+    <h2>Huzurlu Sesler 🎧</h2>
+    <p class="alt">Bir sesi seç, gözlerini kapat, dinlen.</p>
+    <div class="ses-btnler">
+      <button class="btn lavanta" id="btnNotala">🎵 Notalar</button>
+      <button class="btn mavi" id="btnYagmur">🌧️ Yağmur</button>
+      <button class="btn mercan" id="btnSesDurdur">⏹️ Durdur</button>
+    </div>
+
+    <h2>Görsel Zamanlayıcı ⏳</h2>
+    <p class="alt">Süre bitince melodi çalar. Hangi kadar dinlenmek istersin?</p>
+    <div class="ses-btnler">
+      <button class="btn sari" data-dk="1">1 dakika</button>
+      <button class="btn sari" data-dk="3">3 dakika</button>
+      <button class="btn sari" data-dk="5">5 dakika</button>
+      <button class="btn gri" id="btnZamanDurdur">⏹️ Dur</button>
+    </div>
+    <div class="zaman-kutu" id="zamanKutu" hidden>
+      <div class="zaman-cubuk-dDis"><div class="zaman-cubuk" id="zamanCubuk"></div></div>
+      <p class="zaman-yazi" id="zamanYazi" role="timer"></p>
     </div>
   </section>
 
+  <!-- ================= DUYGULARIM ================= -->
   <section id="duygu">
     <h1>Bugün Nasıl Hissedin? 😊</h1>
-    <p class="alt">Sana en yakın olanı seç.</p>
+    <p class="alt">Sana en yakın olanı seç. Her duygu normaldir. 💙</p>
     <div class="duygu-grid" id="duyguGrid">
       <button class="duygu"><span>😄</span>Çok Mutlu</button>
       <button class="duygu"><span>🙂</span>İyiyim</button>
@@ -217,20 +171,26 @@
       <button class="duygu"><span>😢</span>Üzgünüm</button>
       <button class="duygu"><span>😠</span>Kızgınım</button>
       <button class="duygu"><span>😨</span>Korkuyorum</button>
+      <button class="duygu"><span>🤗</span>Sarılmak İstiyorum</button>
+      <button class="duygu"><span>😌</span>Yorgunum</button>
     </div>
-    <div class="mesaj" id="duyguMesaj" role="status"></div>
+    <div class="mesaj" id="duyguMesaj" aria-live="polite"></div>
   </section>
 
+  <!-- ================= GÜNÜM ================= -->
   <section id="rutin">
     <h1>Bugün Neler Yapacağım? 📅</h1>
     <p class="alt">Bitirdiğin işe dokun, yeşil olsun!</p>
+    <div class="ilerleme-dDis" aria-hidden="true"><div class="ilerleme-cubuk" id="rutinCubuk"></div></div>
     <div class="rutin" id="rutinListe">
       <button class="adim"><span class="no">1</span><span class="yazi">☕ Kahvaltı yaptım</span></button>
       <button class="adim"><span class="no">2</span><span class="yazi">🦷 Dişlerimi fırçaladım</span></button>
-      <button class="adim"><span class="no">3</span><span class="yazi">🎮 Oyun oynadım</span></button>
-      <button class="adim"><span class="no">4</span><span class="yazi">🍽️ Yemek yedim</span></button>
-      <button class="adim"><span class="no">5</span><span class="yazi">📖 Kitap baktım</span></button>
-      <button class="adim"><span class="no">6</span><span class="yazi">😴 Uyumaya gittim</span></button>
+      <button class="adim"><span class="no">3</span><span class="yazi">📚 Öğrendim / okula gittim</span></button>
+      <button class="adim"><span class="no">4</span><span class="yazi">🎮 Oyun oynadım</span></button>
+      <button class="adim"><span class="no">5</span><span class="yazi">🍽️ Yemeğimi yedim</span></button>
+      <button class="adim"><span class="no">6</span><span class="yazi">🧸 Oyuncaklarımı topladım</span></button>
+      <button class="adim"><span class="no">7</span><span class="yazi">📖 Kitap baktım</span></button>
+      <button class="adim"><span class="no">8</span><span class="yazi">😴 Uyumaya gittim</span></button>
     </div>
     <p class="tebrik" id="rutinTebrik" role="status"></p>
   </section>
@@ -241,143 +201,8 @@
   🌈 Neşeli Dünya — Her çocuk güzeldir. Aile gözetiminde kullanılması önerilir.
 </footer>
 
-<script>
-(function () {
-  "use strict";
+<div class="konfeti-alan" id="konfetiAlan" aria-hidden="true"></div>
 
-  /* ---- Sayfa geçişi ---- */
-  var bolumler = document.querySelectorAll("main section");
-  function git(id) {
-    bolumler.forEach(function (b) { b.classList.toggle("aktif", b.id === id); });
-    var secim = document.getElementById(id);
-    if (secim) secim.scrollIntoView({ behavior: "smooth" });
-    if (id === "oyun") yeniOyun();
-  }
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-git]");
-    if (btn) git(btn.getAttribute("data-git"));
-  });
-
-  /* ---- Ayarlar ---- */
-  var btnSakin = document.getElementById("btnSakin");
-  btnSakin.addEventListener("click", function () {
-    document.body.classList.toggle("sakin");
-  });
-  var btnBuyuk = document.getElementById("btnBuyuk");
-  btnBuyuk.addEventListener("click", function () {
-    document.body.classList.toggle("buyuk-yazi");
-  });
-
-  /* ---- Nefes egzersizi ---- */
-  var balon = document.getElementById("balon");
-  var durum = document.getElementById("nefesDurum");
-  var btnNefes = document.getElementById("btnNefes");
-  var nefesCalisiyor = false;
-  btnNefes.addEventListener("click", function () {
-    if (nefesCalisiyor) return;
-    nefesCalisiyor = true;
-    var tur = 0;
-    function dongu() {
-      if (tur >= 3) {
-        durum.textContent = "Harika! Çok iyi dinlendin. 🌟";
-        balon.classList.remove("buyuk");
-        nefesCalisiyor = false;
-        btnNefes.textContent = "▶️ Tekrar";
-        return;
-      }
-      durum.textContent = "Nefes al... 🌬️";
-      balon.classList.add("buyuk");
-      setTimeout(function () {
-        durum.textContent = "Nefes ver... 💨";
-        balon.classList.remove("buyuk");
-        setTimeout(function () {
-          tur++;
-          dongu();
-        }, 4000);
-      }, 4000);
-    }
-    btnNefes.textContent = "⏳ Devam ediyor...";
-    dongu();
-  });
-
-  /* ---- Duygular ---- */
-  var mesajlar = {
-    "😄": "Ne güzel! Bugün çok mutlusun, harikasın! 🎉",
-    "🙂": "Bunu duymak güzel. Bugün de güzel şeyler seni bekliyor. 🌟",
-    "😐": "İyi misin böyle? Bir oyun oynamak ister misin? 🎮",
-    "😢": "Üzülme, herkes bazen üzülür. Sarılmak ister misin? 🤗 Balon sayfasında sakinleşebilirsin.",
-    "😠": "Kızgın hissetmek normal. Derin nefes alalım mı? Balonla birlikte sakinleşelim. 🎈",
-    "😨": "Korku geçicidir. Yanında güvendesin. Sakin ol sayfasında nefes alabilirsin. 💙"
-  };
-  var duyguBtnleri = document.querySelectorAll("#duyguGrid .duygu");
-  var duyguMesaj = document.getElementById("duyguMesaj");
-  duyguBtnleri.forEach(function (b) {
-    b.addEventListener("click", function () {
-      duyguBtnleri.forEach(function (d) { d.classList.remove("secildi"); });
-      b.classList.add("secildi");
-      duyguMesaj.textContent = mesajlar[b.querySelector("span").textContent] || "";
-      duyguMesaj.classList.add("goster");
-    });
-  });
-
-  /* ---- Eşleştirme oyunu ---- */
-  var kartlar = [
-    { gorsel: "🐶", ad: "Köpek" },
-    { gorsel: "🐱", ad: "Kedi" },
-    { gorsel: "🍎", ad: "Elma" },
-    { gorsel: "🚗", ad: "Araba" },
-    { gorsel: "☀️", ad: "Güneş" },
-    { gorsel: "🐟", ad: "Balık" }
-  ];
-  var esSoru = document.getElementById("esSoru");
-  var esAlan = document.getElementById("esAlan");
-  var esTebrik = document.getElementById("esTebrik");
-  var hedef = null, dogruSayisi = 0, toplam = 0;
-
-  function yeniOyun() {
-    var secilen = kartlar.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 3);
-    hedef = secilen[Math.floor(Math.random() * secilen.length)];
-    toplam = secilen.length;
-    dogruSayisi = 0;
-    esTebrik.textContent = "";
-    esSoru.textContent = hedef.gorsel + "  Hangisi bu?";
-    esAlan.innerHTML = "";
-    secilen.slice().sort(function () { return Math.random() - 0.5; }).forEach(function (k) {
-      var b = document.createElement("button");
-      b.className = "es";
-      b.innerHTML = '<span class="gorsel">' + k.gorsel + '</span>' + k.ad;
-      b.addEventListener("click", function () { sec(b, k); });
-      esAlan.appendChild(b);
-    });
-  }
-  function sec(btn, k) {
-    if (k.ad === hedef.ad) {
-      btn.classList.add("tamam");
-      dogruSayisi++;
-      if (dogruSayisi === 1) esTebrik.textContent = "🎉 Doğru! Süpersin!";
-      else esTebrik.textContent = "🎉 En az " + dogruSayisi + " doğru!";
-    } else {
-      btn.classList.add("yanlis");
-      setTimeout(function () { btn.classList.remove("yanlis"); }, 400);
-      esTebrik.textContent = "🤔 Tekrar dene, başarabilirsin!";
-    }
-  }
-  document.getElementById("esYeni").addEventListener("click", yeniOyun);
-
-  /* ---- Rutin ---- */
-  var adimlar = document.querySelectorAll("#rutinListe .adim");
-  adimlar.forEach(function (a) {
-    a.addEventListener("click", function () {
-      a.classList.toggle("biten");
-      var biten = document.querySelectorAll("#rutinListe .adim.biten").length;
-      var rutinTebrik = document.getElementById("rutinTebrik");
-      if (biten === adimlar.length) rutinTebrik.textContent = "🏆 Gününü tamamladın, harikasın!";
-      else if (biten > 0) rutinTebrik.textContent = "💪 " + biten + ". adım tamamlandı. Devam et!";
-      else rutinTebrik.textContent = "";
-    });
-  });
-})();
-</script>
-
+<script src="app.js"></script>
 </body>
 </html>
